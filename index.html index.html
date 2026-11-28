@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>秘密諜報員手帳</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101614;
+  color: #e8e6dc;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+header {
+  padding: 24px 18px;
+  background: #18221e;
+  border-bottom: 1px solid #b49a5a;
+}
+.logo {
+  color: #d5b96b;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+h1 { font-size: 24px; margin: 10px 0; }
+header p { color: #a8b2aa; font-size: 13px; }
+nav {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 12px;
+  background: #121a16;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+nav button {
+  flex-shrink: 0;
+  background: #202c25;
+  color: #d8d9ce;
+  border: 1px solid #39463c;
+  padding: 10px 14px;
+  border-radius: 5px;
+}
+nav button.active {
+  background: #c1a45c;
+  color: #101614;
+}
+main { max-width: 760px; margin: auto; padding: 18px; }
+.page { display: none; }
+.page.active { display: block; }
+h2 {
+  color: #d5b96b;
+  font-size: 22px;
+  border-bottom: 1px solid #4c574b;
+  padding-bottom: 12px;
+}
+h3 { color: #d5b96b; }
+.card {
+  background: #1a241f;
+  border: 1px solid #39483c;
+  border-radius: 8px;
+  padding: 18px;
+  margin: 14px 0;
+}
+.small { color: #a8b2aa; font-size: 13px; }
+.tag { color: #d5b96b; letter-spacing: 2px; font-size: 11px; }
+li { margin: 12px 0; line-height: 1.6; }
+button, input, textarea, select { font: inherit; }
+.action {
+  background: #c1a45c;
+  color: #101614;
+  border: 0;
+  border-radius: 5px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+.secondary {
+  background: #26352c;
+  color: #e8e6dc;
+  border: 1px solid #52604f;
+  border-radius: 5px;
+  padding: 10px 14px;
+}
+input, textarea, select {
+  width: 100%;
+  background: #101614;
+  color: #eee;
+  border: 1px solid #52604f;
+  padding: 12px;
+  border-radius: 5px;
+  margin: 6px 0 14px;
+}
+textarea { min-height: 90px; }
+label { display: block; margin-top: 12px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row button { flex: 1; }
+footer {
+  text-align: center;
+  color: #78877c;
+  padding: 30px 10px;
+  font-size: 12px;
+}
+.result { color: #d5b96b; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CONFIDENTIAL / 秘密資料</div>
+  <h1>秘密諜報員手帳</h1>
+  <p>SECRET AGENT FIELD BOOK</p>
+  <div class="small">秘密調査局・エージェント専用</div>
+</header>
+
+<nav id="menu">
+  <button class="active" data-page="home">表紙</button>
+  <button data-page="rules">心得</button>
+  <button data-page="skills">専門技術</button>
+  <button data-page="code">暗号表</button>
+  <button data-page="report">任務記録</button>
+  <button data-page="rank">階級</button>
+  <button data-page="test">認定試験</button>
+  <button data-page="oath">誓い</button>
+</nav>
+
+<main>
+
+<section class="page active" id="home">
+  <div class="card">
+    <div class="tag">AGENT IDENTIFICATION</div>
+    <h2>エージェント登録</h2>
+    <label>エージェント名</label>
+    <input id="agent" placeholder="例：エージェント・ゼロ">
+    <label>エージェント番号</label>
+    <input id="agentNo" placeholder="例：001">
+    <button class="action" onclick="saveAgent()">登録する</button>
+    <p id="agentStatus" class="small"></p>
+  </div>
+
+  <div class="card">
+    <div class="tag">WELCOME, AGENT</div>
+    <h2>秘密調査局へようこそ</h2>
+    <p>この手帳は、エージェントとしての心得、暗号、任務の記録をまとめた機密ファイルである。</p>
+    <p>観察し、考え、仲間と協力して任務を達成せよ。</p>
+    <p class="small">任務は安全なスパイごっこの範囲で行うこと。</p>
+  </div>
+
+  <div class="card">
+    <h3>エージェントの基本情報</h3>
+    <p>所属：秘密調査局</p>
+    <p>活動：安全な調査・暗号解読・推理</p>
+    <p>最重要任務：仲間と自分の安全を守ること</p>
+  </div>
+</section>
+
+<section class="page" id="rules">
+  <div class="tag">CHAPTER 01</div>
+  <h2>スパイの心得10か条</h2>
+  <div class="card">
+    <ol>
+      <li><b>冷静であれ。</b><br>慌てず、まず周囲を確認する。</li>
+      <li><b>観察を大切にせよ。</b><br>小さな変化や気づいたことを記録する。</li>
+      <li><b>事実と想像を分けよ。</b><br>見たことと考えたことを混同しない。</li>
+      <li><b>仲間を信頼せよ。</b><br>困ったときは助け合い、相談する。</li>
+      <li><b>秘密を守れ。</b><br>仲間の本名や個人情報を勝手に公開しない。</li>
+      <li><b>約束を守れ。</b><br>決めたルールや時間を大切にする。</li>
+      <li><b>無理をするな。</b><br>危険を感じたら任務を中止する。</li>
+      <li><b>相手を尊重せよ。</b><br>嫌がる人を追いかけたり、勝手に撮影したりしない。</li>
+      <li><b>証拠を大切にせよ。</b><br>物を勝手に持ち去らず、記録する。</li>
+      <li><b>任務より安全を優先せよ。</b><br>本当の事件や危険な場所には近づかない。</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>最重要ルール</h3>
+    任務の成功よりも、仲間の安全が大切である。
+    <p>危険を感じたら「任務中止！」と宣言する。</p>
+  </div>
+</section>
+
+<section class="page" id="skills">
+  <div class="tag">CHAPTER 02</div>
+  <h2>エージェントの専門技術</h2>
+  <div class="card">
+    <h3>01｜観察力</h3>
+    <p>色、形、数、配置などを注意深く観察する。</p>
+    <p>見たことを正確に記録し、想像で補わない。</p>
+  </div>
+  <div class="card">
+    <h3>02｜記憶力</h3>
+    <p>安全な場所にある物を10秒間観察する。</p>
+    <p>その後、何があったかを仲間に伝える。</p>
+  </div>
+  <div class="card">
+    <h3>03｜暗号解読</h3>
+    <p>仲間と決めた暗号表を使って、秘密のメッセージを解読する。</p>
+  </div>
+  <div class="card">
+    <h3>04｜推理力</h3>
+    <p>見つけた情報から、正しい答えを考える。</p>
+    <p>分からないことは「不明」と記録する。</p>
+  </div>
+</section>
+
+<section class="page" id="code">
+  <div class="tag">CHAPTER 03</div>
+  <h2>秘密暗号表</h2>
+  <div class="card">
+    <h3>暗号表 No.001</h3>
+    <p>ひらがなを数字に変換する。</p>
+    <div id="codeTable"></div>
+  </div>
+  <div class="card">
+    <h3>暗号変換機</h3>
+    <label>ひらがなを入力</label>
+    <input id="plain" placeholder="例：あい">
+    <button class="action" onclick="encode()">暗号に変換</button>
+    <p id="encoded" class="result"></p>
+    <label>数字を入力（ハイフン区切り）</label>
+    <input id="cipher" placeholder="例：01-02">
+    <button class="secondary" onclick="decode()">解読する</button>
+    <p id="decoded" class="result"></p>
+    <p class="small">この暗号は遊び用です。数字を知られないようにするだけの簡単な暗号です。</p>
+  </div>
+</section>
+
+<section class="page" id="report">
+  <div class="tag">CHAPTER 04</div>
+  <h2>任務記録</h2>
+  <div class="card">
+    <h3>MISSION REPORT</h3>
+    <label>任務番号</label>
+    <input id="missionNo" placeholder="001">
+    <label>任務名</label>
+    <input id="missionName" placeholder="秘密の宝物を探せ">
+    <label>任務の目的</label>
+    <textarea id="missionGoal"></textarea>
+    <label>任務の場所（許可された場所）</label>
+    <input id="missionPlace">
+    <label>任務の結果</label>
+    <select id="missionResult">
+      <option>成功</option>
+      <option>失敗</option>
+      <option>中止</option>
+    </select>
+    <label>今回の発見</label>
+    <textarea id="missionFind"></textarea>
+    <label>次回への課題</label>
+    <textarea id="missionNext"></textarea>
+    <button class="action" onclick="saveMission()">記録を保存</button>
+    <p id="reportStatus" class="small"></p>
+  </div>
+  <div class="card">
+    <h3>保存した任務</h3>
+    <div id="missionList"></div>
+    <button class="secondary" onclick="clearMissions()">記録をすべて消去</button>
+  </div>
+</section>
+
+<section class="page" id="rank">
+  <div class="tag">CHAPTER 05</div>
+  <h2>エージェントの階級</h2>
+  <div class="card">
+    <h3>01｜見習いエージェント</h3>
+    <p>基本ルールを覚える。</p>
+  </div>
+  <div class="card">
+    <h3>02｜調査員</h3>
+    <p>観察と記録の訓練をクリアする。</p>
+  </div>
+  <div class="card">
+    <h3>03｜上級調査員</h3>
+    <p>暗号解読と推理の任務をクリアする。</p>
+  </div>
+  <div class="card">
+    <h3>04｜主任調査員</h3>
+    <p>任務の計画と仲間のサポートを担当する。</p>
+  </div>
+  <div class="card">
+    <h3>05｜局長</h3>
+    <p>秘密調査局の最高責任者。</p>
+  </div>
+  <p class="small">昇進条件は二人で相談して決めよう。</p>
+</section>
+
+<section class="page" id="test">
+  <div class="tag">CHAPTER 06</div>
+  <h2>エージェント認定試験</h2>
+  <div id="quiz"></div>
+  <button class="action" onclick="gradeQuiz()">採点する</button>
+  <p id="quizResult" class="result"></p>
+</section>
+
+<section class="page" id="oath">
+  <div class="tag">CHAPTER 07</div>
+  <h2>エージェントの誓い</h2>
+  <div class="card">
+    <p>私は秘密調査局の一員として、仲間を大切にし、冷静に考え、正しい情報を記録することを誓います。</p>
+    <p>安全を第一に考え、任務を最後まで責任を持って行います。</p>
+  </div>
+  <div class="card">
+    <label>エージェント署名</label>
+    <input id="signature" placeholder="署名を入力">
+    <label>日付</label>
+    <input id="oathDate" type="date">
+    <button class="action" onclick="saveOath()">誓いを記録する</button>
+    <p id="oathStatus" class="small"></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  SECRET INVESTIGATION AGENCY<br>
+  秘密調査局・エージェント手帳
+</footer>
+
+<script>
+const pages = document.querySelectorAll(".page");
+const buttons = document.querySelectorAll("nav button");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    pages.forEach(page => page.classList.remove("active"));
+    buttons.forEach(b => b.classList.remove("active"));
+    document.getElementById(button.dataset.page).classList.add("active");
+    button.classList.add("active");
+    window.scrollTo(0, 0);
+  });
+});
+
+function saveAgent() {
+  localStorage.setItem("agent", document.getElementById("agent").value);
+  localStorage.setItem("agentNo", document.getElementById("agentNo").value);
+  document.getElementById("agentStatus").textContent = "登録しました。";
+}
+
+document.getElementById("agent").value = localStorage.getItem("agent") || "";
+document.getElementById("agentNo").value = localStorage.getItem("agentNo") || "";
+
+const letters = [
+  "あ","い","う","え","お","か","き","く","け","こ",
+  "さ","し","す","せ","そ","た","ち","つ","て","と",
+  "な","に","ぬ","ね","の","は","ひ","ふ","へ","ほ",
+  "ま","み","む","め","も","や","ゆ","よ",
+  "ら","り","る","れ","ろ","わ","を","ん"
+];
+
+document.getElementById("codeTable").innerHTML =
+  '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">' +
+  letters.map((letter,i) =>
+    `<div class="card" style="text-align:center;padding:8px;margin:0">
+      <b>${letter}</b><br><span class="small">${String(i+1).padStart(2,"0")}</span>
+    </div>`
+  ).join("") + '</div>';
+
+function encode() {
+  const text = document.getElementById("plain").value;
+  const result = [...text].map(letter => {
+    const index = letters.indexOf(letter);
+    return index < 0 ? letter : String(index+1).padStart(2,"0");
+  }).join("-");
+  document.getElementById("encoded").textContent = result;
+}
+
+function decode() {
+  const text = document.getElementById("cipher").value;
+  const result = text.split("-").map(code => {
+    const index = Number(code)-1;
+    return letters[index] || code;
+  }).join("");
+  document.getElementById("decoded").textContent = result;
+}
+
+function saveMission() {
+  const fields = [
+    "missionNo","missionName","missionGoal","missionPlace",
+    "missionResult","missionFind","missionNext"
+  ];
+  const data = {};
+  fields.forEach(id => data[id] = document.getElementById(id).value);
+
+  const missions = JSON.parse(localStorage.getItem("missions") || "[]");
+  missions.push(data);
+  localStorage.setItem("missions", JSON.stringify(missions));
+  document.getElementById("reportStatus").textContent = "任務を保存しました。";
+  showMissions();
+}
+
+function showMissions() {
+  const missions = JSON.parse(localStorage.getItem("missions") || "[]");
+  const list = document.getElementById("missionList");
+
+  if (!missions.length) {
+    list.textContent = "まだ任務記録はありません。";
+    return;
+  }
+
+  list.innerHTML = missions.map((m,i) =>
+    `<div class="card">
+      <b>${i+1}. ${escapeHTML(m.missionName)}</b>
+      <p>番号：${escapeHTML(m.missionNo)}</p>
+      <p>結果：${escapeHTML(m.missionResult)}</p>
+      <p>${escapeHTML(m.missionFind)}</p>
+    </div>`
+  ).join("");
+}
+
+function escapeHTML(text) {
+  return String(text || "").replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]
+  );
+}
+
+function clearMissions() {
+  if (confirm("任務記録をすべて消去しますか？")) {
+    localStorage.removeItem("missions");
+    showMissions();
+  }
+}
+
+showMissions();
+
+const questions = [
+  {
+    q:"任務中に危険を感じたら？",
+    a:["任務を続ける","任務を中止する","仲間を置いていく"],
+    correct:1
+  },
+  {
+    q:"見たことと想像したことは？",
+    a:["同じものとして記録する","分けて記録する","想像だけを記録する"],
+    correct:1
+  },
+  {
+    q:"仲間が任務をやめたいと言ったら？",
+    a:["無理に続けさせる","理由を聞かずに責める","中止して相談する"],
+    correct:2
+  }
+];
+
+document.getElementById("quiz").innerHTML = questions.map((q,i) =>
+  `<div class="card">
+    <b>問題 ${i+1}：${q.q}</b>
+    ${q.a.map((a,j) =>
+      `<label><input type="radio" name="q${i}" value="${j}" style="width:auto">${a}</label>`
+    ).join("")}
+  </div>`
+).join("");
+
+function gradeQuiz() {
+  let score = 0;
+  questions.forEach((q,i) => {
+    const answer = document.querySelector(`input[name="q${i}"]:checked`);
+    if (answer && Number(answer.value) === q.correct) score++;
+  });
+
+  const result = document.getElementById("quizResult");
+  result.textContent = score + " / 3 問正解";
+
+  if (score === 3) {
+    result.textContent += "　合格！正式なエージェントとして認定する。";
+  } else {
+    result.textContent += "　心得を読み直して再挑戦しよう。";
+  }
+}
+
+function saveOath() {
+  localStorage.setItem("signature", document.getElementById("signature").value);
+  localStorage.setItem("oathDate", document.getElementById("oathDate").value);
+  document.getElementById("oathStatus").textContent = "誓いを記録しました。";
+}
+
+document.getElementById("signature").value = localStorage.getItem("signature") || "";
+document.getElementById("oathDate").value = localStorage.getItem("oathDate") || "";
+</script>
+
+</body>
+</html>
